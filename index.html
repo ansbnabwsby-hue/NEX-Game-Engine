@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0c1020" />
+  <meta name="description" content="NEX Game Engine — محرر ألعاب HTML5 خفيف يعمل على الهاتف" />
+  <title>NEX Game Engine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-lockup">
+        <div class="brand-mark"><span></span><span></span><i>▶</i></div>
+        <div><strong>NEX</strong><small>GAME ENGINE</small></div>
+      </div>
+      <div class="workspace-chip"><span class="status-dot"></span><span data-i18n="localWorkspace">مساحة محلية</span><b>v1.0</b></div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="dashboard"><span class="nav-icon">⌂</span><span data-i18n="dashboard">لوحة العمل</span></button>
+        <button class="nav-item" data-view="projects"><span class="nav-icon">▦</span><span data-i18n="projects">مشاريعي</span></button>
+        <button class="nav-item" data-view="templates"><span class="nav-icon">✦</span><span data-i18n="templates">القوالب</span></button>
+        <button class="nav-item" data-view="scene"><span class="nav-icon">◈</span><span data-i18n="sceneEditor">محرر المشهد</span></button>
+        <button class="nav-item" data-view="code"><span class="nav-icon">&lt;/&gt;</span><span data-i18n="codeEditor">محرر الكود</span></button>
+        <button class="nav-item" data-view="assets"><span class="nav-icon">▧</span><span data-i18n="assets">الأصول</span></button>
+        <button class="nav-item" data-view="events"><span class="nav-icon">⚡</span><span data-i18n="events">نظام الأحداث</span></button>
+        <button class="nav-item" data-view="preview"><span class="nav-icon">▷</span><span data-i18n="preview">المعاينة</span></button>
+        <button class="nav-item" data-view="export"><span class="nav-icon">⇧</span><span data-i18n="export">التصدير</span></button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <nav class="secondary-nav">
+        <button class="nav-item" data-view="docs"><span class="nav-icon">?</span><span data-i18n="docs">التوثيق</span></button>
+        <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span><span data-i18n="settings">الإعدادات</span></button>
+      </nav>
+      <div class="sidebar-footer"><span class="avatar">N</span><div><strong>نكست</strong><small data-i18n="localOnly">تحرير محلي دون اتصال</small></div><button id="sidebarCollapse" aria-label="Collapse">‹</button></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-start">
+          <button class="mobile-menu" id="mobileMenu">☰</button>
+          <div class="breadcrumb"><span class="muted" data-i18n="workspace">مساحة العمل</span><span>/</span><strong id="breadcrumbTitle">لوحة العمل</strong></div>
+        </div>
+        <div class="topbar-actions">
+          <div class="save-state"><span class="status-dot"></span><span id="saveStateText" data-i18n="savedLocally">محفوظ محليًا</span></div>
+          <button class="icon-button" id="languageToggle" title="Language">EN</button>
+          <button class="ghost-button" data-view="preview"><span>▷</span><span data-i18n="run">تشغيل</span></button>
+          <button class="primary-button compact" data-view="export"><span>⇧</span><span data-i18n="export">تصدير</span></button>
+        </div>
+      </header>
+
+      <div class="content-scroll" id="contentScroll">
+        <section class="view active" id="view-dashboard"></section>
+        <section class="view" id="view-projects"></section>
+        <section class="view" id="view-templates"></section>
+        <section class="view" id="view-scene"></section>
+        <section class="view" id="view-code"></section>
+        <section class="view" id="view-assets"></section>
+        <section class="view" id="view-events"></section>
+        <section class="view" id="view-preview"></section>
+        <section class="view" id="view-export"></section>
+        <section class="view" id="view-docs"></section>
+        <section class="view" id="view-settings"></section>
+      </div>
+    </main>
+  </div>
+
+  <input type="file" id="assetInput" hidden multiple accept="image/png,image/jpeg,image/webp,image/svg+xml,audio/mpeg,audio/wav,audio/ogg,application/json" />
+  <div id="toastRegion" class="toast-region" aria-live="polite"></div>
+  <div id="modalRoot"></div>
+  <script src="app.js"></script>
+</body>
+</html>
